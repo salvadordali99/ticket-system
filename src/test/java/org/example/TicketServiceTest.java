@@ -78,4 +78,26 @@ public class TicketServiceTest {
 
         assertEquals(5, event.getAvailableSeats());
     }
+
+    @Test
+    void shouldRejectOccupiedSeatAndReleaseItAfterCancellation() {
+        Event event = new Event(10, "Concert", 3);
+        Customer customer = new Customer(1, "Dmitriy");
+
+        Ticket ticket = ticketService.buyTicket(10, event, customer, 2);
+
+        assertEquals(2, event.getAvailableSeats());
+
+        assertThrows(IllegalStateException.class,
+                () -> ticketService.buyTicket(11, event, customer, 2));
+
+        assertEquals(2, event.getAvailableSeats());
+
+        ticketService.cancelTicket(ticket.getId());
+
+        assertEquals(3, event.getAvailableSeats());
+
+        assertDoesNotThrow(
+                () -> ticketService.buyTicket(12, event, customer, 2));
+    }
 }

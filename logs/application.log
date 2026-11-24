@@ -6,3 +6,49 @@
 2026-11-09 12:18:17 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
 2026-11-09 12:18:17 WARN  org.example.service.TicketService - No available seats for event 1
 2026-11-09 12:18:17 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:21:21 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:21:21 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:21:21 WARN  org.example.service.TicketService - No available seats for event 1
+2026-11-23 20:21:21 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:25:01 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:25:01 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:25:01 WARN  org.example.service.TicketService - No available seats for event 1
+2026-11-23 20:25:01 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:37:41 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:37:41 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:37:41 WARN  org.example.service.TicketService - No available seats for event 1
+2026-11-23 20:37:41 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:44:24 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:44:39 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:44:39 WARN  org.example.service.TicketService - No available seats for event 2
+2026-11-23 20:44:39 ERROR org.example.service.TicketService - Ticket 999 not found
+2026-11-23 20:59:15 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-23 20:59:15 WARN  org.example.service.TicketService - No available seats for event 2
+2026-11-23 20:59:15 ERROR org.example.service.TicketService - Ticket 999 not found
+2026-11-24 09:54:36 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 09:54:36 WARN  org.example.service.TicketService - No available seats for event 2
+2026-11-24 09:54:36 ERROR org.example.service.TicketService - Ticket 999 not found
+2026-11-24 10:01:16 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:01:16 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:01:16 WARN  org.example.service.TicketService - No available seats for event 1
+2026-11-24 10:01:16 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:03:08 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:03:08 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:03:08 WARN  org.example.service.TicketService - No available seats for event 1
+2026-11-24 10:03:08 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:04:39 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:04:39 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:04:39 WARN  org.example.service.TicketService - No available seats for event 1
+2026-11-24 10:04:39 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:06:56 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:06:56 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:06:56 WARN  org.example.service.TicketService - No available seats for event 1
+2026-11-24 10:06:56 INFO  org.example.service.TicketService - Ticket 10 purchased for seat 2 at event 10
+2026-11-24 10:06:56 WARN  org.example.service.TicketService - Cannot buy seat 2 for event 10: Seat already occupied
+2026-11-24 10:06:56 INFO  org.example.service.TicketService - Ticket 12 purchased for seat 2 at event 10
+2026-11-24 10:06:56 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:08:13 INFO  org.example.service.TicketService - Ticket 1 purchased for event 1
+2026-11-24 10:08:13 WARN  org.example.service.TicketService - No available seats for event 2
+2026-11-24 10:08:13 ERROR org.example.service.TicketService - Ticket 999 not found
+2026-11-24 10:08:13 INFO  org.example.service.TicketService - Ticket 100 purchased for seat 2 at event 20
+2026-11-24 10:08:13 WARN  org.example.service.TicketService - Cannot buy seat 2 for event 20: Seat already occupied
