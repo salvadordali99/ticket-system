@@ -6,16 +6,36 @@ import org.example.model.Ticket;
 import org.example.repository.TicketRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
+import org.example.config.ApplicationConfig;
 import org.example.metrics.ApplicationMetrics;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TicketService {
+
+    private final int maxTicketsPerOrder;
     private static final Logger logger =
             LoggerFactory.getLogger(TicketService.class);
     private final TicketRepository repository;
+    private final String cancellationKey;
+
+
 
     public TicketService(TicketRepository repository) {
         this.repository = repository;
+        this.maxTicketsPerOrder = 1;
+        this.cancellationKey = null;
+    }
+
+    public TicketService(TicketRepository repository, ApplicationConfig config) {
+        this(repository, config, null);
+    }
+
+    public TicketService(TicketRepository repository,
+                         ApplicationConfig config, String cancellationKey) {
+        this.repository = repository;
+        this.maxTicketsPerOrder = config.getMaxTicketsPerOrder();
+        this.cancellationKey = cancellationKey;
     }
 
     public Ticket buyTicket(int ticketId, Event event, Customer customer) {
@@ -81,6 +101,45 @@ public class TicketService {
 
         ticket.getEvent().increaseAvailableSeats();
 
+    }
+
+
+    public List<Ticket> buyTickets(int firstTicketId, Event event,
+                                   Customer customer, int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
+
+        if (quantity > maxTicketsPerOrder) {
+            throw new IllegalArgumentException("Order limit exceeded");
+        }
+
+        if (quantity > event.getAvailableSeats()) {
+            throw new IllegalStateException("Not enough available tickets");
+        }
+
+        List<Ticket> tickets = new ArrayList<>();
+
+        for (int i = 0; i < quantity; i++) {
+            Ticket ticket = buyTicket(firstTicketId + i, event, customer);
+            tickets.add(ticket);
+        }
+
+        return tickets;
+    }
+
+    public void cancelOrder(List<Ticket> tickets, String accessKey) {
+        if (cancellationKey == null || cancellationKey.isBlank()
+                || !cancellationKey.equals(accessKey)) {
+            logger.warn("Order cancellation denied");
+            throw new SecurityException("Invalid cancellation key");
+        }
+
+        for (Ticket ticket : tickets) {
+            cancelTicket(ticket.getId());
+        }
+
+        logger.info("Order cancelled successfully");
     }
 
 }
