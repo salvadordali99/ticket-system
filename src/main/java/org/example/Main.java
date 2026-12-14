@@ -20,9 +20,9 @@ public class Main {
     private static final Logger logger = LoggerFactory.getLogger(Main.class);
     public static void main(String[] args) throws IOException {
         //breaking to test восстановление jar
-        if (args.length > 0 && args[0].equals("--no-metrics")) {
-            throw new IllegalStateException("Simulated deployment failure");
-        }
+//        if (args.length > 0 && args[0].equals("--no-metrics")) {
+//            throw new IllegalStateException("Simulated deployment failure");
+//        }
 
         String configPath = System.getProperty(
                 "app.config", "config/dev.properties");
