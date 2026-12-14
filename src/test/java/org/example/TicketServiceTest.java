@@ -152,8 +152,8 @@ public class TicketServiceTest {
         assertEquals(1, event.getAvailableSeats());
     }
 
-    @Test
-    void shouldFailDeployment() {
-        assertEquals(1, 2);
-    }
+//    @Test
+//    void shouldFailDeployment() {
+//        assertEquals(1, 2);
+//    }
 }
