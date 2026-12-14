@@ -31,6 +31,7 @@ public class Main {
             logger.error("Configuration error: {}", e.getMessage());
             throw e;
         }
+        logger.info("Application version: 2");
 
         logger.info("Environment: {}", config.getEnvironment());
         logger.info("Available tickets: {}", config.getAvailableTickets());

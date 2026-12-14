@@ -1,0 +1,11 @@
+mvn clean package
+mvn dependency:copy-dependencies -DincludeScope=runtime
+
+export ORDER_CANCEL_KEY="lab7-demo-key"
+
+
+java -Dapp.config=config/dev.properties \
+    -cp "target/ticket-system-1.0-SNAPSHOT.jar:target/dependency/*" \
+    org.example.Main --no-metrics
+
+unset ORDER_CANCEL_KEY
